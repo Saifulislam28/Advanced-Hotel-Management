@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_hotel_season_tree" model="ir.ui.view">
+        <field name="name">hotel.season.tree</field>
+        <field name="model">hotel.season</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="name"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="price_multiplier"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

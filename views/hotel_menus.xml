@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hotel_room_action" model="ir.actions.act_window">
+        <field name="name">Hotel Room</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="domain">[('is_hotel_room','=',True)]</field>
+        <field name="context">{'default_is_hotel_room':True}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_hotel_room_tree_custom')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('product.product_template_only_form_view')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first Hotel Room!</p>
+        </field>
+    </record>
+
+    <record id="hotel_guest_action" model="ir.actions.act_window">
+        <field name="name">Hotel Guest</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('is_guest', '=', True)]</field>
+        <field name="context">{'default_is_guest': True}</field>
+          <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_hotel_guest_tree_custom')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('base.view_partner_form')})]"/>
+    </record>
+
+    <record id="hotel_booking_action" model="ir.actions.act_window">
+        <field name="name">Hotel Booking</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form,calendar,pivot,graph</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_hotel_booking_tree_custom')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('sale.view_order_form')})]"/>
+    </record>
+
+    <record id="action_hotel_occupancy_report" model="ir.actions.act_window">
+        <field name="name">Occupancy Report</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="domain">[('state', 'not in', ['draft','cancel'])]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No data for reports yet!</p>
+        </field>
+    </record>
+
+    <record id="action_hotel_season" model="ir.actions.act_window">
+        <field name="name">Seasonal Rates</field>
+        <field name="res_model">hotel.season</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <menuitem id="menu_hotel_root" name="Hotel Management" sequence="10"/>
+    <menuitem id="menu_hotel_room" name="Hotel Rooms" parent="menu_hotel_root" action="hotel_room_action" sequence="10"/>
+    <menuitem id="menu_hotel_guest" name="Guest" parent="menu_hotel_root" action="hotel_guest_action" sequence="20"/>
+    <menuitem id="menu_hotel_booking" name="Bookings" parent="menu_hotel_root" action="hotel_booking_action" sequence="5" />
+    <menuitem id="menu_hotel_reports_root" name="Reporting" parent="menu_hotel_root" sequence="30"/>
+    <menuitem id="menu_hotel_occupancy_report" name="Occupancy Analysis" parent="menu_hotel_root" action="action_hotel_occupancy_report" sequence="10"/>
+    <menuitem id="menu_hotel_config" name="Configuration" parent="menu_hotel_root" sequence="100"/>
+    <menuitem id="menu_hotel_season" name="Seasonal Rates" parent="menu_hotel_config" action="action_hotel_season" sequence="10"/>
+
+</odoo>

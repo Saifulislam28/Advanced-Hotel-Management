@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_hotel_occupancy_pivot" model="ir.ui.view">
+        <field name="name">hotel.occupancy.pivot</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <pivot string="Occupancy Analysis" >
+                <field name="checkin_date" interval="month" type="col"/>
+                <field name="duration_nights" type="measure"/>
+                <field name="amount_total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hotel_room_product,product.template,product.model_product_template,base.group_user,1,1,1,1
+access_hotel_season,hotel.season,model_hotel_season,base.group_user,1,1,1,1

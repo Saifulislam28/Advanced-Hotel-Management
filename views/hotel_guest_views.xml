@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_partner_hotel_guest_form_inherit" model="ir.ui.view">
+        <field name="name">res.partner.hotel.guest.form.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+           <xpath expr="//div[@name='button_box']" position="inside">
+    <button name="action_view_bookings" 
+            type="object" 
+            class="oe_stat_button" 
+            icon="fa-tasks"
+            attrs="{'invisible': [('is_guest', '=', False)]}">
+        <div class="o_stat_info">
+            <field name="booking_count" class="o_stat_value"/>
+            <span class="o_stat_text">Bookings</span>
+        </div>
+    </button>
+</xpath>
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="is_guest"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Guest Information" attrs="{'invisible': [('is_guest', '=', False)]}">
+                    <group>
+                        <group>
+                            <field name="gender" attrs="{'required': [('is_guest', '=', True)]}"/>
+                        </group>
+                        <group>
+                            <field name="id_card_type" />
+                            <field name="id_card_number" attrs="{'required':[('is_guest', '=', True)]}" />
+                        </group>
+                        <group>
+                            <field name="blacklisted_from_hotel"/>
+                            <field name="blacklist_notes"/>
+                        </group>
+                    </group>
+                </page>    
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_hotel_guest_tree_custom" model="ir.ui.view">
+        <field name="name">hotel.guest.tree.custom</field>
+        <field name="model">res.partner</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <tree>
+               <field name="name"/>
+               <field name="gender"/>
+               <field name="phone"/>
+               <field name="email"/>
+               <field name="blacklisted_from_hotel" />
+            </tree>
+        </field>
+    </record>
+
+</odoo>
